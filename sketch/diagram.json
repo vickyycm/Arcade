@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Santiago Nahuel Del Valle",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": -0.18, "left": 4.57, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "lcd1", "top": -28, "left": -240.3, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 332.6,
+      "left": -240,
+      "attrs": { "color": "red", "xray": "1", "key": "Z" }
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joystick1",
+      "top": 124.2,
+      "left": -417,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:VCC", "esp:3V3.1", "red", [ "v9.6", "h134.4", "v-240" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "v19.2", "h134.4", "v-48" ] ],
+    [ "lcd1:CS", "esp:10", "#8f4814", [ "v28.8", "h134.4", "v-115.2" ] ],
+    [ "lcd1:D/C", "esp:9", "limegreen", [ "v38.4", "h124.8", "v-134.4" ] ],
+    [ "lcd1:MOSI", "esp:11", "green", [ "v48", "h124.79", "v-124.8" ] ],
+    [ "lcd1:SCK", "esp:12", "orange", [ "v57.6", "h124.79", "v-124.8" ] ],
+    [ "joystick1:VCC", "esp:3V3.2", "red", [ "v48", "h134.4", "v-326.4", "h211.2", "v76.8" ] ],
+    [
+      "joystick1:GND",
+      "esp:GND.2",
+      "black",
+      [ "v38.4", "h86.4", "v-326.4", "h230.4", "v38.4", "h124.8" ]
+    ],
+    [ "joystick1:HORZ", "esp:4", "blue", [ "v28.8", "h96", "v-326.4", "h220.8", "v115.2" ] ],
+    [ "joystick1:VERT", "esp:5", "magenta", [ "v19.2", "h96", "v-326.4", "h259.2", "v134.4" ] ],
+    [ "btn1:1.l", "esp:6", "red", [ "v-19.2", "h240", "v-201.6", "v-48" ] ],
+    [ "btn1:2.r", "esp:GND.3", "black", [ "h9.8", "v-9.4", "h172.8", "v-86.4", "h96", "v-48" ] ],
+    [ "lcd1:RST", "esp:8", "yellow", [ "v76.8", "h115.2", "v-201.6" ] ],
+    [ "lcd1:LED", "esp:6", "red", [ "v86.4", "h86.39", "v-268.8" ] ]
+  ],
+  "dependencies": {}
+}
